@@ -1,6 +1,6 @@
 # battlesnake-viewer
 
-Java implementation of Battlesnake Game States viewer.
+Python implementation of Battlesnake Game States viewer (originally written in Java).
 
 ## Overview
 
@@ -30,39 +30,53 @@ Java implementation of Battlesnake Game States viewer.
 Thus `SttT` represents a snake with a length of 4 that is moving to the left.
 Details [https://github.com/mike-anderson/snek-spec](https://github.com/mike-anderson/snek-spec?tab=readme-ov-file#snek-spec).
 
-## Build
+## Installation
 
-run ```mvn package``` to build jar file
+### From Source
+
+```bash
+pip install -e .
+```
+
+Or install dependencies manually:
+```bash
+pip install -r requirements.txt
+```
 
 ## Run
 
-After build is done, run the viewer:
-```
-java -jar target/battlesnake-viewer-1.0-SNAPSHOT-jar-with-dependencies.jar
+After installation, you can run the viewer:
+
+```bash
+battlesnake-viewer <uri|file>
 ```
 
-You may add function to your shell's init script (~/.bashrc, ~/.zshrc):
+Or run directly with Python:
+```bash
+python -m battlesnake.console_viewer <uri|file>
 ```
-battlesnake-viewer () {
-  java -jar ~/Downloads/battlesnake-viewer/target/battlesnake-viewer-1.0-SNAPSHOT-jar-with-dependencies.jar ${@}
-}
-```
-Reload shell, and you should be able to run viewer with a simple command `battlesnake-viewer`.
 
 ## Usage
 
 ```
-Usage: battlesnake-viewer [--color] [-f=<codingName>] [-t=<turn>] <uri|file>
-Display Battlesnake game state.
-      <uri|file>      Uri of the Battlesnake engine game or JSON file.
-                      The JSON file should be in move request format. Examples:
-                        https://play.battlesnake.com/game/d3537a9c-8f1d-41f3-9596-0f4a38e00e29
-                        battlesnake://d3537a9c-8f1d-41f3-9596-0f4a38e00e29 # Alias to previous
-                        path/to/local-file.json
-      --color         Enable colors. Default true
-  -f, --format=<codingName>
-                      Format for displaying the state. Possible values: ascii, snek. Default: ascii
-  -t, --turn=<turn>   Display specific turn. Defaults to the last turn
+Usage: battlesnake-viewer [OPTIONS] URI_OR_FILE
+
+  Display Battlesnake game state.
+
+  URI_OR_FILE: Uri of the Battlesnake engine game or JSON file.
+  The JSON file should be in move request format. Examples:
+
+    https://play.battlesnake.com/game/d3537a9c-8f1d-41f3-9596-0f4a38e00e29
+
+    battlesnake://d3537a9c-8f1d-41f3-9596-0f4a38e00e29
+
+    path/to/local-file.json
+
+Options:
+  -f, --format [ascii|snek]  Format for displaying the state. Default: ascii
+  -t, --turn INTEGER         Display specific turn. Defaults to the last turn
+  --color / --no-color       Enable colors. Default: true
+  --help                     Show this message and exit.
 ```
 
 ## Examples
